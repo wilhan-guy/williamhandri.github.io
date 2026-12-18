@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>William Handri — Game Programmer Portfolio</title>
+  <style>
+    :root {
+      --bg: #111214;
+      --sidebar: #16171a;
+      --card: #1a1b1f;
+      --border: #2a2d34;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 100vh;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border); }
+    }
+    aside {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 28px 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #22252b;
+      margin-bottom: 14px;
+    }
+    .hello { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+    h1 { font-size: 2.1rem; line-height: 1.05; margin: 4px 0 8px; letter-spacing: -0.02em; }
+    .role { color: var(--muted); font-size: 0.95rem; margin: 0 0 20px; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 22px 0 8px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #d1d5db;
+      background: #1f2228;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+    .email { display: block; color: var(--text); text-decoration: none; font-size: 0.86rem; margin-bottom: 12px; word-break: break-all; }
+    .icon-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    .icon-btn {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      background: var(--card);
+    }
+    .cv-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #22242a;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .about-p { font-size: 0.86rem; color: #d1d5db; margin: 0 0 10px; }
+
+    main { padding: 36px 40px 72px; }
+    @media (max-width: 900px) { main { padding: 24px 18px 56px; } }
+    .page-title {
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0d0e11;
+      display: block;
+    }
+    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .card-title { margin: 0; font-size: 1.1rem; }
+    .tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .desc { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+    }
+    .meta span { display: block; color: var(--muted); font-size: 0.7rem; }
+    details summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: #e5e7eb;
+      user-select: none;
+    }
+    details ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; color: var(--muted); }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+    }
+    .card-footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .card-footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="eyebrow">Game Programming Portfolio</div>
+      <img class="avatar" src="assets/profile.jpg" alt="William Handri" />
+      <div class="hello">Hello, I'm</div>
+      <h1>William<br />Handri.</h1>
+      <p class="role">Gameplay &amp; UI Programmer</p>
+
+      <div class="section-label">Let's Connect</div>
+      <div class="status"><span class="dot"></span> Open for internship</div>
+      <a class="email" href="mailto:williamhandri14@gmail.com">williamhandri14@gmail.com</a>
+      <div class="icon-row">
+        <a class="icon-btn" href="https://github.com/wilhan-guy" target="_blank" rel="noopener">GH</a>
+        <a class="icon-btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">IN</a>
+        <a class="icon-btn" href="https://williamhandri.itch.io/" target="_blank" rel="noopener">IT</a>
+      </div>
+      <a class="cv-btn" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+
+      <div class="section-label">About Me</div>
+      <p class="about-p">
+        I am a game programming student with hands-on experience developing 3D and multiplayer games in Unity using C# and Netcode.
+      </p>
+      <p class="about-p">
+        I focus on gameplay architecture, ability systems, and dynamic UI—turning technical features into smooth player feedback.
+      </p>
+
+      <div class="section-label">Core Strengths</div>
+      <p class="about-p">C# · Unity · Netcode · HUD/UI · Git</p>
+    </aside>
+
+    <main>
+      <h2 class="page-title">Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <img class="thumb" src="assets/pack-it-up.gif" alt="Pack It Up gameplay" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">Pack It Up</h3>
+              <span class="tag">3D / Multiplayer</span>
+            </div>
+            <p class="desc">A third-person 3D multiplayer game inspired by Pac-Man with ability-driven chases and microtransaction concepts.</p>
+            <div class="meta">
+              <div><span>Duration</span>Academic</div>
+              <div><span>Tools</span>Unity, C#</div>
+              <div><span>Role</span>Gameplay &amp; UI</div>
+            </div>
+            <details>
+              <summary>Contributions</summary>
+              <ul>
+                <li>Implemented core movement, ability cooldowns, and match state flow.</li>
+                <li>Built HUD feedback, menus, and lobby/status screens.</li>
+              </ul>
+            </details>
+            <div class="card-footer">
+              <a href="https://github.com/wilhan-guy" target="_blank" rel="noopener">Repo</a>
+              <a href="https://williamhandri.itch.io/pack-it-up" target="_blank" rel="noopener">Play game ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/project-2.gif" alt="Project 2 preview" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">[Project 2]</h3>
+              <span class="tag">[Genre]</span>
+            </div>
+            <p class="desc">[One-sentence summary of Project 2.]</p>
+            <div class="meta">
+              <div><span>Duration</span>[Time]</div>
+              <div><span>Tools</span>[Engine]</div>
+              <div><span>Role</span>[Role]</div>
+            </div>
+            <details>
+              <summary>Contributions</summary>
+              <ul><li>[Key technical system you coded.]</li></ul>
+            </details>
+            <div class="card-footer">
+              <a href="#" target="_blank" rel="noopener">Repo</a>
+              <a href="#" target="_blank" rel="noopener">Play game ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/project-3.gif" alt="Project 3 preview" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">[Project 3]</h3>
+              <span class="tag">[Genre]</span>
+            </div>
+            <p class="desc">[One-sentence summary of Project 3.]</p>
+            <div class="meta">
+              <div><span>Duration</span>[Time]</div>
+              <div><span>Tools</span>[Engine]</div>
+              <div><span>Role</span>[Role]</div>
+            </div>
+            <details>
+              <summary>Contributions</summary>
+              <ul><li>[Key technical system you coded.]</li></ul>
+            </details>
+            <div class="card-footer">
+              <a href="#" target="_blank" rel="noopener">Repo</a>
+              <a href="#" target="_blank" rel="noopener">Play game ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="thumb" src="assets/project-4.gif" alt="Project 4 preview" />
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">[Project 4]</h3>
+              <span class="tag">[Genre]</span>
+            </div>
+            <p class="desc">[One-sentence summary of Project 4.]</p>
+            <div class="meta">
+              <div><span>Duration</span>[Time]</div>
+              <div><span>Tools</span>[Engine]</div>
+              <div><span>Role</span>[Role]</div>
+            </div>
+            <details>
+              <summary>Contributions</summary>
+              <ul><li>[Key technical system you coded.]</li></ul>
+            </details>
+            <div class="card-footer">
+              <a href="#" target="_blank" rel="noopener">Repo</a>
+              <a href="#" target="_blank" rel="noopener">Play game ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
