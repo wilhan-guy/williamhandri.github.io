@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>William Handri — Game Programmer Portfolio</title>
+  <title>William Handri — Game Programming Portfolio</title>
   <style>
     :root {
-      --bg: #111214;
-      --sidebar: #16171a;
-      --card: #1a1b1f;
-      --border: #2a2d34;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #e5e7eb;
+      --bg: #0f1115;
+      --panel: #161920;
+      --panel-2: #1c2029;
+      --text: #e8ecf3;
+      --muted: #9aa3b2;
+      --border: #282d3a;
+      --accent: #7aa2f7;
+      --ok: #34d399;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -22,202 +27,380 @@
       color: var(--text);
       line-height: 1.55;
     }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
     .layout {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 300px minmax(0, 1fr);
       min-height: 100vh;
     }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      aside { position: static !important; height: auto !important; border-right: none !important; border-bottom: 1px solid var(--border); }
-    }
-    aside {
-      background: var(--sidebar);
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--panel);
       border-right: 1px solid var(--border);
-      padding: 28px 24px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
     }
+
     .eyebrow {
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: #22252b;
-      margin-bottom: 14px;
-    }
-    .hello { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
-    h1 { font-size: 2.1rem; line-height: 1.05; margin: 4px 0 8px; letter-spacing: -0.02em; }
-    .role { color: var(--muted); font-size: 0.95rem; margin: 0 0 20px; }
-    .section-label {
-      font-size: 0.7rem;
+      font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 22px 0 8px;
+      margin-bottom: 10px;
     }
+
+    .avatar-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .greeting {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 4px;
+    }
+
+    .name {
+      font-size: 32px;
+      line-height: 1.05;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    .role {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
     .status {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
-      color: #d1d5db;
-      background: #1f2228;
-      border: 1px solid var(--border);
-      padding: 5px 10px;
+      font-size: 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--ok);
+      margin-bottom: 10px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
-    .email { display: block; color: var(--text); text-decoration: none; font-size: 0.86rem; margin-bottom: 12px; word-break: break-all; }
-    .icon-row { display: flex; gap: 8px; margin-bottom: 14px; }
-    .icon-btn {
-      width: 34px; height: 34px;
-      display: grid; place-items: center;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .email {
+      display: block;
+      font-size: 13px;
       color: var(--text);
-      text-decoration: none;
-      font-size: 0.8rem;
-      background: var(--card);
+      margin-bottom: 12px;
+      word-break: break-word;
     }
-    .cv-btn {
-      display: inline-block;
+
+    .socials {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .socials a {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+
+    .socials a:hover {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       width: 100%;
-      text-align: center;
-      padding: 9px 12px;
-      border-radius: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      background: #22242a;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 13px;
       font-weight: 600;
     }
-    .about-p { font-size: 0.86rem; color: #d1d5db; margin: 0 0 10px; }
 
-    main { padding: 36px 40px 72px; }
-    @media (max-width: 900px) { main { padding: 24px 18px 56px; } }
-    .page-title {
-      font-size: 1.5rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin: 0 0 22px;
+    .btn:hover {
+      border-color: var(--accent);
     }
+
+    .sidebar p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .strengths {
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* Main Content */
+    .main {
+      padding: 32px 36px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
     .card {
-      background: var(--card);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .thumb {
+
+    .media {
+      position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .media img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      background: #0d0e11;
       display: block;
     }
-    .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-    .card-title { margin: 0; font-size: 1.1rem; }
-    .tag {
-      font-size: 0.72rem;
+
+    .media-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #171b23,
+        #171b23 12px,
+        #1d222c 12px,
+        #1d222c 24px
+      );
+    }
+
+    .media.is-missing img {
+      display: none;
+    }
+
+    .media.is-missing .media-fallback {
+      display: flex;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .genre {
+      font-size: 11px;
+      color: var(--muted);
       white-space: nowrap;
     }
-    .desc { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+
+    .summary {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     .meta {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 12px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding: 8px 0;
+      padding: 10px 0;
     }
-    .meta span { display: block; color: var(--muted); font-size: 0.7rem; }
+
+    .meta span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    details {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     details summary {
       cursor: pointer;
-      font-size: 0.84rem;
-      color: #e5e7eb;
-      user-select: none;
+      color: var(--text);
+      font-weight: 500;
     }
-    details ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.84rem; color: var(--muted); }
-    .card-footer {
+
+    details ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .card-links {
       margin-top: auto;
-      padding-top: 8px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.86rem;
+      font-size: 13px;
+      font-weight: 600;
+      padding-top: 6px;
     }
-    .card-footer a { color: var(--text); text-decoration: none; font-weight: 600; }
-    .card-footer a:hover { text-decoration: underline; }
+
+    .card-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="layout">
-    <aside>
-      <div class="eyebrow">Game Programming Portfolio</div>
-      <img class="avatar" src="assets/profile.jpg" alt="William Handri" />
-      <div class="hello">Hello, I'm</div>
-      <h1>William<br />Handri.</h1>
-      <p class="role">Gameplay &amp; UI Programmer</p>
-
-      <div class="section-label">Let's Connect</div>
-      <div class="status"><span class="dot"></span> Open for internship</div>
-      <a class="email" href="mailto:williamhandri14@gmail.com">williamhandri14@gmail.com</a>
-      <div class="icon-row">
-        <a class="icon-btn" href="https://github.com/wilhan-guy" target="_blank" rel="noopener">GH</a>
-        <a class="icon-btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">IN</a>
-        <a class="icon-btn" href="https://williamhandri.itch.io/" target="_blank" rel="noopener">IT</a>
+    <aside class="sidebar">
+      <div>
+        <div class="eyebrow">Game Programming Portfolio</div>
+        <div class="avatar-wrap">
+          <img
+            src="assets/profile.jpg"
+            alt="William Handri"
+            onerror="this.closest('.avatar-wrap').style.display='none';"
+          />
+        </div>
       </div>
-      <a class="cv-btn" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV ↓</a>
 
-      <div class="section-label">About Me</div>
-      <p class="about-p">
-        I am a game programming student with hands-on experience developing 3D and multiplayer games in Unity using C# and Netcode.
-      </p>
-      <p class="about-p">
-        I focus on gameplay architecture, ability systems, and dynamic UI—turning technical features into smooth player feedback.
-      </p>
+      <div>
+        <p class="greeting">Hello, I'm</p>
+        <h1 class="name">William Handri.</h1>
+        <p class="role">Gameplay &amp; UI Programmer</p>
+      </div>
 
-      <div class="section-label">Core Strengths</div>
-      <p class="about-p">C# · Unity · Netcode · HUD/UI · Git</p>
+      <div>
+        <div class="eyebrow">Let's Connect</div>
+        <div class="status"><span class="dot"></span> Open for internship</div>
+        <a class="email" href="mailto:williamhandri14@gmail.com">williamhandri14@gmail.com</a>
+        <div class="socials">
+          <a href="https://github.com/wilhan-guy" target="_blank" rel="noopener">GH</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">IN</a>
+          <a href="https://williamhandri.itch.io/" target="_blank" rel="noopener">IT</a>
+        </div>
+        <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+      </div>
+
+      <div>
+        <div class="eyebrow">About Me</div>
+        <p>
+          I am a game programming student with hands-on experience developing 3D and multiplayer games in Unity using C# and Netcode.
+        </p>
+        <p>
+          I focus on gameplay architecture, ability systems, and dynamic UI—turning technical features into smooth player feedback.
+        </p>
+      </div>
+
+      <div>
+        <div class="eyebrow">Core Strengths</div>
+        <div class="strengths">C# · Unity · Netcode · HUD/UI · Git</div>
+      </div>
     </aside>
 
-    <main>
-      <h2 class="page-title">Projects</h2>
+    <main class="main">
+      <h2 class="section-title">Projects</h2>
       <div class="grid">
+        <!-- Project 1 -->
         <article class="card">
-          <img class="thumb" src="assets/pack-it-up.gif" alt="Pack It Up gameplay" />
+          <div class="media">
+            <img
+              src="assets/pack-it-up.gif"
+              alt="Pack It Up gameplay"
+              onerror="this.closest('.media').classList.add('is-missing');"
+            />
+            <div class="media-fallback">Upload <code>assets/pack-it-up.gif</code> (valid GIF) to show preview</div>
+          </div>
           <div class="card-body">
-            <div class="card-top">
+            <div class="card-head">
               <h3 class="card-title">Pack It Up</h3>
-              <span class="tag">3D / Multiplayer</span>
+              <span class="genre">3D / Multiplayer</span>
             </div>
-            <p class="desc">A third-person 3D multiplayer game inspired by Pac-Man with ability-driven chases and microtransaction concepts.</p>
+            <p class="summary">
+              A third-person 3D multiplayer game inspired by Pac-Man with ability-driven chases and microtransaction concepts.
+            </p>
             <div class="meta">
               <div><span>Duration</span>Academic</div>
               <div><span>Tools</span>Unity, C#</div>
@@ -226,25 +409,33 @@
             <details>
               <summary>Contributions</summary>
               <ul>
-                <li>Implemented core movement, ability cooldowns, and match state flow.</li>
-                <li>Built HUD feedback, menus, and lobby/status screens.</li>
+                <li>Multiplayer lobby/menu navigation and ability cooldown HUD.</li>
+                <li>Core gameplay loop and network synchronization with Netcode.</li>
               </ul>
             </details>
-            <div class="card-footer">
-              <a href="https://github.com/wilhan-guy" target="_blank" rel="noopener">Repo</a>
+            <div class="card-links">
+              <a href="https://github.com/wilhan-guy/williamhandri.github.io" target="_blank" rel="noopener">Repo</a>
               <a href="https://williamhandri.itch.io/pack-it-up" target="_blank" rel="noopener">Play game ↗</a>
             </div>
           </div>
         </article>
 
+        <!-- Project 2 -->
         <article class="card">
-          <img class="thumb" src="assets/project-2.gif" alt="Project 2 preview" />
+          <div class="media">
+            <img
+              src="assets/project-2.gif"
+              alt="Project 2 preview"
+              onerror="this.closest('.media').classList.add('is-missing');"
+            />
+            <div class="media-fallback">Add <code>assets/project-2.gif</code> to display preview</div>
+          </div>
           <div class="card-body">
-            <div class="card-top">
+            <div class="card-head">
               <h3 class="card-title">[Project 2]</h3>
-              <span class="tag">[Genre]</span>
+              <span class="genre">[Genre]</span>
             </div>
-            <p class="desc">[One-sentence summary of Project 2.]</p>
+            <p class="summary">[One-sentence summary of Project 2.]</p>
             <div class="meta">
               <div><span>Duration</span>[Time]</div>
               <div><span>Tools</span>[Engine]</div>
@@ -252,23 +443,33 @@
             </div>
             <details>
               <summary>Contributions</summary>
-              <ul><li>[Key technical system you coded.]</li></ul>
+              <ul>
+                <li>[Key gameplay or UI feature implemented.]</li>
+              </ul>
             </details>
-            <div class="card-footer">
-              <a href="#" target="_blank" rel="noopener">Repo</a>
-              <a href="#" target="_blank" rel="noopener">Play game ↗</a>
+            <div class="card-links">
+              <a href="https://github.com/wilhan-guy" target="_blank" rel="noopener">Repo</a>
+              <a href="https://williamhandri.itch.io/" target="_blank" rel="noopener">Play game ↗</a>
             </div>
           </div>
         </article>
 
+        <!-- Project 3 -->
         <article class="card">
-          <img class="thumb" src="assets/project-3.gif" alt="Project 3 preview" />
+          <div class="media">
+            <img
+              src="assets/project-3.gif"
+              alt="Project 3 preview"
+              onerror="this.closest('.media').classList.add('is-missing');"
+            />
+            <div class="media-fallback">Add <code>assets/project-3.gif</code> to display preview</div>
+          </div>
           <div class="card-body">
-            <div class="card-top">
+            <div class="card-head">
               <h3 class="card-title">[Project 3]</h3>
-              <span class="tag">[Genre]</span>
+              <span class="genre">[Genre]</span>
             </div>
-            <p class="desc">[One-sentence summary of Project 3.]</p>
+            <p class="summary">[One-sentence summary of Project 3.]</p>
             <div class="meta">
               <div><span>Duration</span>[Time]</div>
               <div><span>Tools</span>[Engine]</div>
@@ -276,23 +477,33 @@
             </div>
             <details>
               <summary>Contributions</summary>
-              <ul><li>[Key technical system you coded.]</li></ul>
+              <ul>
+                <li>[Key gameplay or UI feature implemented.]</li>
+              </ul>
             </details>
-            <div class="card-footer">
-              <a href="#" target="_blank" rel="noopener">Repo</a>
-              <a href="#" target="_blank" rel="noopener">Play game ↗</a>
+            <div class="card-links">
+              <a href="https://github.com/wilhan-guy" target="_blank" rel="noopener">Repo</a>
+              <a href="https://williamhandri.itch.io/" target="_blank" rel="noopener">Play game ↗</a>
             </div>
           </div>
         </article>
 
+        <!-- Project 4 -->
         <article class="card">
-          <img class="thumb" src="assets/project-4.gif" alt="Project 4 preview" />
+          <div class="media">
+            <img
+              src="assets/project-4.gif"
+              alt="Project 4 preview"
+              onerror="this.closest('.media').classList.add('is-missing');"
+            />
+            <div class="media-fallback">Add <code>assets/project-4.gif</code> to display preview</div>
+          </div>
           <div class="card-body">
-            <div class="card-top">
+            <div class="card-head">
               <h3 class="card-title">[Project 4]</h3>
-              <span class="tag">[Genre]</span>
+              <span class="genre">[Genre]</span>
             </div>
-            <p class="desc">[One-sentence summary of Project 4.]</p>
+            <p class="summary">[One-sentence summary of Project 4.]</p>
             <div class="meta">
               <div><span>Duration</span>[Time]</div>
               <div><span>Tools</span>[Engine]</div>
@@ -300,11 +511,13 @@
             </div>
             <details>
               <summary>Contributions</summary>
-              <ul><li>[Key technical system you coded.]</li></ul>
+              <ul>
+                <li>[Key gameplay or UI feature implemented.]</li>
+              </ul>
             </details>
-            <div class="card-footer">
-              <a href="#" target="_blank" rel="noopener">Repo</a>
-              <a href="#" target="_blank" rel="noopener">Play game ↗</a>
+            <div class="card-links">
+              <a href="https://github.com/wilhan-guy" target="_blank" rel="noopener">Repo</a>
+              <a href="https://williamhandri.itch.io/" target="_blank" rel="noopener">Play game ↗</a>
             </div>
           </div>
         </article>
